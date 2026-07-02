@@ -3,7 +3,7 @@ name: Build Mac Desktop Pet
 on:
   push:
     branches: [ "main", "master" ]
-    workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -27,8 +27,14 @@ jobs:
       run: |
         pyinstaller --windowed --icon="tray_icon.icns" --add-data "assets:assets" main.py
 
+    - name: Pack App with Mac Native Zip
+      # 使用 Mac 原生的 zip 命令并加上 -y 参数，完美保留所有底层关联文件
+      run: |
+        cd dist
+        zip -ry LeiSongran-Mac.zip main.app
+
     - name: Upload Mac App
       uses: actions/upload-artifact@v4
       with:
         name: LeiSongran-Mac-Version
-        path: dist/main.app
+        path: dist/LeiSongran-Mac.zip
